@@ -1,0 +1,318 @@
+/* ProjectCard — Myridius Enterprise Light */
+
+.project-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Teal left accent — appears on hover */
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--m-teal);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.project-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm); /* SLDS flat shadow on hover */
+}
+
+.project-card:hover::before { opacity: 1; }
+
+/* ─── Header ─── */
+.project-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Title row: icon + full-width name */
+.project-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.project-name-text {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.35;
+  word-break: break-word;
+  margin: 0;
+}
+
+/* Stage badge sits on its own row */
+.stage-row {
+  display: flex;
+}
+
+.project-icon {
+  width: 38px; height: 38px;
+  background: var(--bg-surface-2);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--m-teal);
+  flex-shrink: 0;
+}
+
+.project-header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── Status Badge ─── */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--m-green-bg);
+  border: 1px solid var(--m-green-border);
+  color: #1a7a3a;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.status-dot {
+  width: 6px; height: 6px;
+  background: var(--m-green);
+  border-radius: 50%;
+}
+
+/* ─── Body ─── */
+.project-body {
+  flex: 1;
+  margin-bottom: 1.25rem;
+}
+
+.project-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.meta-label {
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-weight: 600;
+}
+
+.meta-value {
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* ─── Footer ─── */
+.project-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.project-id-hint {
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+  font-family: monospace;
+}
+
+.sm-btn {
+  padding: 0.4rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--m-teal);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sm-btn:hover {
+  background: var(--m-teal-hover);
+}
+
+/* ─── Warning ─── */
+.no-details-warning {
+  color: var(--accent-warning);
+  font-size: 0.875rem;
+  padding: 0.875rem 1rem;
+  background: var(--accent-warning-bg);
+  border: 1px solid rgba(217, 119, 6, 0.2);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ─── Meta 2x2 grid ─── */
+.project-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+/* ─── Delivery Progress ─── */
+.pc-progress-section {
+  margin-bottom: 0.875rem;
+}
+
+.pc-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.3rem;
+}
+
+.pc-progress-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-tertiary);
+}
+
+.pc-progress-pct {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--m-teal);
+}
+
+.pc-progress-track {
+  height: 5px;
+  background: var(--bg-surface-3);
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.pc-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--m-teal), #2e8b6e);
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+.pc-progress-hint {
+  font-size: 0.68rem;
+  color: var(--text-tertiary);
+  margin-top: 0.3rem;
+}
+
+/* ─── Timeline Urgency ─── */
+.pc-timeline-section {
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+}
+
+.pc-timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.45rem;
+}
+
+.pc-timeline-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+}
+
+.pc-timeline-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.18rem 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid;
+}
+
+.pc-timeline-track {
+  height: 5px;
+  background: var(--bg-surface-3);
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.pc-timeline-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+.pc-timeline-sub {
+  font-size: 0.68rem;
+  color: var(--text-tertiary);
+  margin-top: 0.3rem;
+}
+
+/* ─── Settings Icon Button ─── */
+.settings-icon-btn {
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-tertiary);
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.settings-icon-btn:hover {
+  background: var(--bg-surface-2);
+  color: var(--m-teal);
+}
+
+.settings-icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+

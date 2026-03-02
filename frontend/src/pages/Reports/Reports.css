@@ -1,0 +1,700 @@
+/* ==========================================
+   Reports — Myridius Enterprise Light
+   ========================================== */
+
+.reports-page {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 64px);
+  background: var(--bg-page);
+}
+
+/* ─── Breadcrumb ─── */
+.reports-breadcrumb {
+  padding: 0.875rem 2.5rem;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.reports-breadcrumb button {
+  background: none; border: none;
+  color: var(--text-secondary); cursor: pointer;
+  font-size: 0.82rem; padding: 0;
+  transition: color 0.15s;
+}
+
+.reports-breadcrumb button:hover { color: var(--m-teal); }
+.reports-breadcrumb span { color: var(--border-strong); }
+.reports-breadcrumb-current { color: var(--text-primary); font-weight: 600; }
+
+/* ─── Hero ─── */
+.reports-hero {
+  background: linear-gradient(135deg, var(--m-dark) 0%, #194247 100%);
+  padding: 2.5rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.reports-hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: 6%;
+  width: 280px; height: 280px;
+  border: 1px solid rgba(82,224,129,0.09);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.reports-hero::after {
+  content: '';
+  position: absolute;
+  top: -25px; right: 18%;
+  width: 280px; height: 280px;
+  border: 1px solid rgba(82,224,129,0.06);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.reports-hero-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative; z-index: 2;
+}
+
+.reports-hero h1 {
+  font-size: 1.9rem;
+  font-weight: 300;
+  color: #fff;
+  margin: 0 0 0.3rem;
+  letter-spacing: -0.5px;
+}
+
+.reports-hero p { color: rgba(255,255,255,0.5); margin: 0; font-size: 0.9rem; }
+
+.reports-new-btn {
+  padding: 0.6rem 1.5rem;
+  background: var(--m-green);
+  color: var(--m-dark);
+  border: none;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.reports-new-btn:hover {
+  background: var(--m-green-dim);
+  transform: translateY(-1px);
+}
+
+/* ─── Body ─── */
+.reports-body {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 2.5rem 5rem;
+  width: 100%;
+}
+
+/* ─── KPI Cards ─── */
+.reports-kpis {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 1200px) {
+  .reports-kpis {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .reports-kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.kpi-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.kpi-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.kpi-icon {
+  width: 42px; height: 42px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+  background: var(--bg-surface-2);
+  border: 1.5px solid var(--border-color);
+}
+
+.kpi-value {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+  margin-bottom: 0.2rem;
+}
+
+.kpi-label {
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ─── Report Grid ─── */
+.reports-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.report-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.report-card.full-width { grid-column: 1 / -1; }
+
+.report-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-surface-2);
+}
+
+.report-card-header h3 {
+  margin: 0; font-size: 0.9rem;
+  font-weight: 600; color: var(--text-primary);
+}
+
+.report-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--m-green-bg);
+  color: #1a7a3a;
+  border: 1px solid var(--m-green-border);
+}
+
+.report-badge.coming-soon {
+  background: var(--accent-warning-bg);
+  color: var(--accent-warning);
+  border-color: rgba(217,119,6,0.2);
+}
+
+.report-card-body { padding: 1.5rem; }
+
+.report-empty {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.report-empty button {
+  background: none; border: none;
+  color: var(--m-teal); cursor: pointer;
+  font-size: 0.875rem; text-decoration: underline;
+}
+
+/* ─── Stage Bar Chart ─── */
+.stage-bars { display: flex; flex-direction: column; gap: 1.1rem; }
+
+.stage-bar-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 30px;
+  align-items: center;
+  gap: 1rem;
+}
+
+.stage-bar-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.stage-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+.stage-bar-track {
+  height: 6px;
+  background: var(--bg-surface-3);
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.stage-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.7s ease;
+}
+
+.stage-bar-count {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+/* ─── Roadmap ─── */
+.roadmap-list { display: flex; flex-direction: column; gap: 1.25rem; }
+
+.roadmap-item { display: flex; align-items: flex-start; gap: 12px; }
+
+.roadmap-icon {
+  font-size: 1rem;
+  background: var(--bg-surface-2);
+  border: 1.5px solid var(--border-color);
+  width: 34px; height: 34px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.roadmap-title { font-size: 0.875rem; font-weight: 600; color: var(--text-primary); margin-bottom: 2px; }
+.roadmap-desc { font-size: 0.78rem; color: var(--text-secondary); }
+
+/* ─── Table ─── */
+.projects-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.projects-table th {
+  text-align: left;
+  padding: 0.65rem 1rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-tertiary);
+  border-bottom: 1.5px solid var(--border-color);
+  background: var(--bg-surface-2);
+}
+
+.project-row { cursor: pointer; transition: background 0.15s; }
+.project-row:hover td { background: var(--bg-surface-2); }
+
+.projects-table td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.project-name-cell { display: flex; flex-direction: column; gap: 2px; }
+.project-name { font-weight: 600; }
+.project-id-hint { font-size: 0.7rem; color: var(--text-tertiary); font-family: monospace; }
+
+.stage-pill {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.table-open-btn {
+  padding: 0.35rem 0.9rem;
+  background: transparent;
+  border: 1.5px solid var(--border-color);
+  color: var(--text-secondary);
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.table-open-btn:hover {
+  border-color: var(--m-teal);
+  color: var(--m-teal);
+}
+
+/* ─── Reports Progress Column ─── */
+.rpt-prog-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 90px;
+}
+
+.rpt-prog-track {
+  flex: 1;
+  height: 5px;
+  background: var(--bg-surface-3);
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.rpt-prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--m-teal), #2e8b6e);
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+
+.rpt-prog-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--m-teal);
+  white-space: nowrap;
+}
+
+/* ─── Reports Urgency Badge ─── */
+.rpt-urgency-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+/* ─── Cycle Times ─── */
+.cycle-times-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cycle-time-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: var(--bg-surface-2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+
+.cycle-stage {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cycle-stats {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.cycle-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 45px;
+}
+
+.cycle-value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.cycle-label {
+  font-size: 0.65rem;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ─── Activity Breakdown ─── */
+.activity-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.activity-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.activity-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.activity-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg-surface-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
+.activity-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.activity-value {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--m-teal);
+}
+
+/* ─── Top Projects ─── */
+.top-projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.top-project-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  background: var(--bg-surface-2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.top-project-row:hover {
+  border-color: var(--m-teal);
+  background: var(--bg-surface);
+}
+
+.top-rank {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--m-teal);
+  min-width: 28px;
+}
+
+.top-project-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.top-project-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.top-project-stage {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.top-project-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.top-msg-count {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.top-last-activity {
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+}
+
+/* ─── Jira Metrics ─── */
+.jira-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.jira-total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  background: var(--bg-surface-2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+
+.jira-total-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--m-teal);
+  line-height: 1;
+}
+
+.jira-total-label {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 0.25rem;
+}
+
+.jira-status-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.jira-status-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.75rem;
+  background: var(--bg-surface-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
+.status-icon {
+  font-size: 1.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.status-count {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.status-label {
+  font-size: 0.65rem;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* ─── GitHub Metrics ─── */
+.github-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.github-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--bg-surface-2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+
+.github-icon {
+  font-size: 1.5rem;
+}
+
+.github-total {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.commits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.commits-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.25rem;
+}
+
+.commit-row {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg-surface-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  font-size: 0.8rem;
+}
+
+.commit-sha {
+  font-family: monospace;
+  color: var(--m-teal);
+  font-weight: 600;
+}
+
+.commit-message {
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.commit-author {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}

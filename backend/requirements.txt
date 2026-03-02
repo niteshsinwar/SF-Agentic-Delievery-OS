@@ -1,0 +1,40 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# CONVEYOR OS - Backend Dependencies
+# ═══════════════════════════════════════════════════════════════════════════════
+# Install: pip install -r requirements.txt
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# ─── Web Framework ───────────────────────────────────────────────────────────
+fastapi>=0.109.0
+uvicorn>=0.27.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+python-multipart>=0.0.6
+websockets>=12.0
+aiofiles>=23.0.0
+
+# ─── Environment ─────────────────────────────────────────────────────────────
+python-dotenv>=1.0.0
+
+# ─── LangChain / LLM ─────────────────────────────────────────────────────────
+langchain>=0.1.0
+langchain-core>=0.1.0
+langchain-community>=0.0.20
+langgraph>=0.0.20
+langchain-openai>=0.0.5
+langchain-anthropic>=0.1.0
+langchain-google-genai>=0.0.6
+
+# ─── Database ────────────────────────────────────────────────────────────────
+asyncpg>=0.29.0
+sqlalchemy[asyncio]>=2.0.0
+
+# ─── HTTP Client ─────────────────────────────────────────────────────────────
+httpx>=0.26.0
+
+# ─── Security / Encryption ───────────────────────────────────────────────────
+cryptography>=42.0.0
+
+# ─── Testing (optional) ──────────────────────────────────────────────────────
+# pytest>=8.0.0
+# pytest-asyncio>=0.23.0

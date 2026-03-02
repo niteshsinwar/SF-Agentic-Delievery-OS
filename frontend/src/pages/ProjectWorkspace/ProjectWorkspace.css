@@ -1,0 +1,531 @@
+/* ============================================
+   ProjectWorkspace — Myridius Enterprise Light
+   ============================================ */
+
+.workspace-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: calc(100vh - 64px);
+  background: var(--bg-page);
+}
+
+/* ─── Banner / Header ─── */
+.workspace-banner {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 1.25rem 0 0;
+}
+
+.workspace-banner-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.breadcrumb-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.breadcrumb-nav .text-btn {
+  background: none; border: none;
+  padding: 0; color: var(--text-secondary);
+  font-size: inherit; cursor: pointer;
+  transition: color 0.15s;
+}
+
+.breadcrumb-nav .text-btn:hover { color: var(--m-teal); }
+
+.workspace-header-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+}
+
+.project-info .project-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.project-info h1 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.ws-settings-btn {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.ws-settings-btn:hover {
+  border-color: var(--m-teal);
+  color: var(--m-teal);
+  background: var(--m-teal-bg);
+}
+
+.ws-settings-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.project-metadata-strip { display: flex; gap: 0.75rem; }
+
+.meta-tag {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-color);
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+}
+
+/* ─── Header Actions ─── */
+.header-actions { display: flex; align-items: center; gap: 0.75rem; }
+
+/* ─── Workspace Insight Strip (timeline + progress in header) ─── */
+.ws-insight-strip {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.875rem;
+  flex-wrap: wrap;
+}
+
+.ws-insight-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 180px;
+  flex: 1;
+}
+
+.ws-insight-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-tertiary);
+}
+
+.ws-progress-track {
+  height: 5px;
+  background: var(--bg-surface-3);
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.ws-progress-fill {
+  height: 100%;
+  background: var(--m-teal);
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+.ws-insight-sub {
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+}
+
+
+.approve-btn {
+  padding: 0.6rem 1.25rem;
+  font-size: 0.875rem;
+  border-radius: var(--radius-pill);
+  background: var(--m-teal);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+.approve-btn:hover:not(.disabled) { background: var(--m-teal-hover); transform: translateY(-1px); }
+.approve-btn.disabled { background: #cbd5e1; cursor: not-allowed; opacity: 0.7; box-shadow: none; }
+
+.success-fill {
+  background: var(--m-green-bg);
+  border: 1.5px solid var(--m-green-border);
+  color: #1a7a3a;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.875rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+}
+
+/* ─── Stage Path Indicator ─── */
+.path-indicator {
+  display: flex;
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.path-step {
+  flex: 1;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-color);
+  border-bottom: none;
+  padding: 0.6rem 1rem;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  margin-right: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.path-step:last-child { margin-right: 0; }
+
+.path-step.completed {
+  background: var(--m-green-bg);
+  color: #1a7a3a;
+  border-color: var(--m-green-border);
+}
+
+.path-step.active {
+  background: var(--m-teal);
+  color: #fff;
+  border-color: var(--m-teal);
+}
+
+/* Clickable completed/active stages */
+.path-step.clickable {
+  cursor: pointer;
+}
+
+.path-step.clickable:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.path-step.completed.clickable:hover {
+  background: rgba(82, 224, 129, 0.25);
+}
+
+.path-step.active.clickable:hover {
+  background: var(--m-teal-hover);
+}
+
+/* Viewing indicator for past stages */
+.path-step.viewing {
+  outline: 2px solid var(--m-teal);
+  outline-offset: 2px;
+  animation: pulseOutline 1.5s ease-in-out infinite;
+}
+
+@keyframes pulseOutline {
+  0%, 100% { outline-color: var(--m-teal); }
+  50% { outline-color: var(--m-green); }
+}
+
+/* Locked future stages */
+.path-step.locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.path-step.locked .lock-icon {
+  font-size: 0.65rem;
+  margin-left: 6px;
+}
+
+/* ─── Read-Only Banner ─── */
+.read-only-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, var(--bg-surface-2), var(--bg-surface));
+  border: 1.5px solid var(--border-color);
+  border-left: 4px solid var(--accent-warning);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.read-only-banner .banner-icon {
+  font-size: 1.25rem;
+}
+
+.read-only-banner .banner-text {
+  flex: 1;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.read-only-banner .banner-text strong {
+  color: var(--text-primary);
+}
+
+.read-only-banner .banner-close {
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+}
+
+.read-only-banner .banner-close:hover {
+  background: var(--bg-surface-3);
+  color: var(--text-primary);
+}
+
+/* ─── Return Button ─── */
+.return-btn {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--m-teal);
+  color: var(--m-teal);
+  padding: 0.6rem 1.25rem;
+  font-size: 0.875rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.return-btn:hover {
+  background: var(--m-teal);
+  color: #fff;
+}
+
+/* ─── Body ─── */
+.workspace-body-container {
+  flex: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Tabs ─── */
+.workspace-tabs {
+  display: flex;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-color);
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  width: fit-content;
+  margin-bottom: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  padding: 0.45rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab-btn.active {
+  background: var(--m-teal);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ─── Main Content ─── */
+.workspace-main-content { flex: 1; display: flex; flex-direction: column; }
+
+.chat-centric-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  flex: 1;
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.primary-chat-section {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  height: 600px;
+}
+
+.outputs-section { display: flex; flex-direction: column; }
+
+/* ─── Panels ─── */
+.dashboard-panel {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 1.1rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-surface-2);
+}
+
+.panel-header h2 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.panel-badge {
+  background: var(--bg-surface-3);
+  color: var(--text-secondary);
+  padding: 0.18rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+}
+
+.panel-badge.highlight {
+  background: var(--m-green-bg);
+  color: #1a7a3a;
+  border-color: var(--m-green-border);
+}
+
+.panel-body { padding: 1.5rem; }
+
+.empty-panel-state {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--text-secondary);
+}
+
+.empty-panel-state .empty-icon { font-size: 1.75rem; display: block; margin-bottom: 0.5rem; opacity: 0.45; }
+.empty-panel-state p { margin: 0; font-size: 0.875rem; }
+
+/* ─── File List ─── */
+.clean-file-list {
+  list-style: none;
+  padding: 0; margin: 0 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 1rem;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  transition: border-color 0.2s;
+}
+
+.file-item:hover { border-color: var(--border-strong); }
+
+.file-item.output {
+  background: var(--m-green-bg);
+  border-color: var(--m-green-border);
+}
+
+.file-info { display: flex; align-items: center; gap: 0.75rem; }
+.file-name { color: var(--text-primary); font-weight: 500; }
+.text-success { color: #1a7a3a; font-weight: 600; }
+
+.icon-btn {
+  background: none; border: none;
+  color: var(--m-teal); cursor: pointer;
+  padding: 0.4rem; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+
+.icon-btn:hover { background: rgba(25,66,71,0.07); }
+
+.upload-section {
+  margin-top: 1rem;
+  border-top: 1px dashed var(--border-color);
+  padding-top: 1rem;
+}
+
+.development-view { min-height: 600px; }
+
+/* ─── Active Ticket Banner (Development Stage) ─── */
+.active-ticket-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
+  border: 1px solid #93c5fd;
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.active-ticket-banner .ticket-icon {
+  font-size: 1.25rem;
+}
+
+.active-ticket-banner .ticket-id {
+  font-weight: 700;
+  color: #1e40af;
+  background: #dbeafe;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-family: 'SF Mono', 'Monaco', monospace;
+}
+
+.active-ticket-banner .ticket-summary {
+  flex: 1;
+  color: #1e3a5f;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.active-ticket-banner .branch-tag {
+  font-size: 0.75rem;
+  color: #64748b;
+  background: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+}

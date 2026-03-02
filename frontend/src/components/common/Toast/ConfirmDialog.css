@@ -1,0 +1,175 @@
+/* ============================================================
+   CONFIRM DIALOG — Myridius Enterprise Theme
+   Salesforce Lightning Design System Inspired
+   ============================================================ */
+
+.confirm-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  animation: confirmFadeIn 0.2s ease-out;
+  padding: 20px;
+}
+
+@keyframes confirmFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.confirm-dialog {
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 420px;
+  padding: 24px;
+  animation: confirmSlideUp 0.25s ease-out;
+  text-align: center;
+}
+
+@keyframes confirmSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── Icon ── */
+.confirm-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confirm-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* ── Content ── */
+.confirm-content {
+  margin-bottom: 24px;
+}
+
+.confirm-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.confirm-message {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ── Actions ── */
+.confirm-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.confirm-btn {
+  flex: 1;
+  max-width: 160px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+}
+
+.confirm-btn-cancel {
+  background: var(--bg-surface);
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+.confirm-btn-cancel:hover {
+  background: var(--bg-surface-2);
+  border-color: var(--border-strong);
+}
+
+/* ============================================================
+   VARIANT STYLES
+   ============================================================ */
+
+/* Primary */
+.confirm-primary .confirm-icon {
+  background: rgba(25, 66, 71, 0.1);
+  color: var(--m-teal);
+}
+
+.confirm-btn-primary {
+  background: var(--m-teal);
+  color: var(--text-inverse);
+}
+
+.confirm-btn-primary:hover {
+  background: var(--m-teal-hover);
+}
+
+/* Warning */
+.confirm-warning .confirm-icon {
+  background: var(--accent-warning-bg);
+  color: var(--accent-warning);
+}
+
+.confirm-btn-warning {
+  background: var(--accent-warning);
+  color: var(--text-inverse);
+}
+
+.confirm-btn-warning:hover {
+  background: #a56204;
+}
+
+/* Danger */
+.confirm-danger .confirm-icon {
+  background: var(--accent-danger-bg);
+  color: var(--accent-danger);
+}
+
+.confirm-btn-danger {
+  background: var(--accent-danger);
+  color: var(--text-inverse);
+}
+
+.confirm-btn-danger:hover {
+  background: #9a0413;
+}
+
+/* ── Mobile ── */
+@media (max-width: 480px) {
+  .confirm-dialog {
+    padding: 20px;
+  }
+
+  .confirm-actions {
+    flex-direction: column-reverse;
+  }
+
+  .confirm-btn {
+    max-width: none;
+  }
+}

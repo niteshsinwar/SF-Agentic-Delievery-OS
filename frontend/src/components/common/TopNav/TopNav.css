@@ -1,0 +1,118 @@
+.top-nav {
+  display: flex;
+  align-items: center;
+  height: 64px;
+  background-color: var(--m-dark);  /* stays dark — brand anchor */
+  border-bottom: 1px solid var(--m-dark-border);
+  padding: 0 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* ── Brand ── */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.nav-brand:hover { opacity: 0.85; }
+
+.brand-logo { display: flex; align-items: center; }
+
+/* Stylised M icon — two overlapping ovals like myridius.com logo */
+.logo-icon {
+  width: 30px; height: 26px;
+  position: relative;
+}
+
+.logo-icon::before,
+.logo-icon::after {
+  content: '';
+  position: absolute;
+  border: 2.5px solid var(--m-green);
+  border-radius: 50%;
+}
+
+.logo-icon::before { width: 18px; height: 22px; top: 2px; left: 0; }
+.logo-icon::after  { width: 18px; height: 22px; top: 2px; left: 10px; }
+
+.brand-text { display: flex; flex-direction: column; }
+
+.brand-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: -0.15px;
+  line-height: 1.1;
+}
+
+.brand-product {
+  font-size: 0.62rem;
+  color: var(--m-green);
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* ── Nav Links ── */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 3rem;
+  flex: 1;
+}
+
+.nav-link {
+  padding: 0.4rem 0.875rem;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: all 0.2s;
+}
+
+.nav-link:hover {
+  color: rgba(255,255,255,0.9);
+  background: rgba(255,255,255,0.06);
+}
+
+.nav-link.active {
+  color: var(--m-green);
+  background: rgba(82, 224, 129, 0.1);
+}
+
+/* ── Right ── */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto;
+}
+
+.nav-avatar {
+  width: 32px; height: 32px;
+  background: rgba(82,224,129,0.12);
+  border: 1.5px solid rgba(82,224,129,0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--m-green);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nav-avatar:hover {
+  border-color: var(--m-green);
+  background: rgba(82,224,129,0.2);
+}

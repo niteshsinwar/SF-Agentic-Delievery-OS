@@ -1,0 +1,34 @@
+/* ============================================================
+   TOAST CONTAINER — Myridius Enterprise Theme
+   Fixed position container for stacking toasts
+   ============================================================ */
+
+.toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.toast-container > * {
+  pointer-events: auto;
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+  .toast-container {
+    top: 12px;
+    right: 12px;
+    left: 12px;
+  }
+
+  .toast-container .toast {
+    min-width: unset;
+    max-width: unset;
+    width: 100%;
+  }
+}

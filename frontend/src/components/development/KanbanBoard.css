@@ -1,0 +1,171 @@
+/* KanbanBoard — Myridius Enterprise Light */
+
+.kanban-board {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1rem 0;
+  overflow-x: auto;
+  min-height: 500px;
+}
+
+.kanban-board.updating { opacity: 0.7; pointer-events: none; }
+
+.kanban-column {
+  flex: 1;
+  min-width: 290px;
+  max-width: 330px;
+  background: var(--bg-page);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.kanban-column.drag-over {
+  background: var(--m-green-bg);
+  border: 2px dashed var(--m-green-border);
+}
+
+.column-header {
+  padding: 0.875rem 1.1rem;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-weight: 600;
+  border-bottom: 1.5px solid var(--border-color);
+  background: var(--bg-surface);
+}
+
+.column-icon { font-size: 1rem; }
+.column-title { flex: 1; color: var(--text-primary); font-size: 0.875rem; }
+
+.column-count {
+  background: var(--bg-surface-3);
+  color: var(--text-tertiary);
+  border: 1px solid var(--border-color);
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.column-content {
+  flex: 1;
+  padding: 0.875rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow-y: auto;
+}
+
+/* ─── Ticket Cards ─── */
+.ticket-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ticket-card:hover {
+  box-shadow: var(--shadow-sm); /* SLDS flat shadow on hover */
+  border-color: var(--border-strong);
+}
+
+.ticket-card.selected {
+  border-color: var(--m-teal);
+  box-shadow: 0 0 0 3px rgba(25,66,71,0.1), var(--shadow-sm);
+}
+
+.ticket-card.selected:hover { border-color: var(--m-teal-hover); }
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.ticket-id {
+  font-size: 0.75rem;
+  color: var(--m-teal);
+  font-weight: 700;
+  font-family: monospace;
+}
+
+.ticket-priority {
+  font-size: 0.62rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: var(--radius-pill);
+  color: #fff;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.ticket-title {
+  font-size: 0.9rem;
+  margin: 0 0 0.4rem;
+  color: var(--text-primary);
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.ticket-description {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin: 0 0 0.875rem;
+  line-height: 1.5;
+}
+
+.ticket-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.625rem;
+  border-top: 1px dashed var(--border-color);
+}
+
+.ticket-labels { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+
+.ticket-label {
+  font-size: 0.68rem;
+  padding: 0.18rem 0.5rem;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.ticket-points {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--m-teal);
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  padding: 0.18rem 0.5rem;
+  border-radius: var(--radius-pill);
+}
+
+.empty-column {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--text-tertiary);
+  font-size: 0.875rem;
+  font-style: italic;
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.kanban-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}

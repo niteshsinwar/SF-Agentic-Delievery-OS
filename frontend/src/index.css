@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap');
+
+/* ============================================================
+   MYRIDIUS DESIGN SYSTEM — Agentic Delivery OS
+   Theme: Enterprise Light (white/light-grey body, SF Blue accents)
+   Nav:   Stays dark (#032e61) as brand anchor
+   ============================================================ */
+
+:root {
+  /* ── Typography ── */
+  font-family: 'Salesforce Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  /* ── Myridius Brand Tokens (Retained for Brand Identity) ── */
+  --m-dark:          #0c2226;   /* NAV background */
+  --m-dark-mid:      #1a3840;   /* Dark surfaces */
+  --m-dark-border:   #2a4d55;   /* Borders on dark surfaces */
+  --m-teal:          #194247;   /* Primary action color */
+  --m-teal-hover:    #112d31;
+  --m-green:         #52e081;   /* Brand Green */
+  --m-green-dim:     #3bb864;
+  --m-green-bg:      rgba(82, 224, 129, 0.09);
+  --m-green-border:  rgba(82, 224, 129, 0.3);
+
+  /* ── Salesforce Lightning Inspired Structural Palette ── */
+  --bg-page:         #f3f3f3;   /* SLDS Main page background */
+  --bg-surface:      #ffffff;   /* Cards and panels */
+  --bg-surface-2:    #f8f9fa;   /* Secondary surfaces, table headers */
+  --bg-surface-3:    #f0f2f5;   /* Slightly darker tint for contrast */
+  --border-color:    #dddbda;   /* SLDS Standard border */
+  --border-strong:   #c9c7c5;   /* SLDS Emphasized borders */
+
+  /* ── Text ── */
+  --text-primary:    #181818;   /* SLDS contrast dark grey */
+  --text-secondary:  #444444;   /* SLDS readable */
+  --text-tertiary:   #747474;   /* SLDS muted */
+  --text-inverse:    #ffffff;
+
+  /* ── Semantic aliases (backward compat) ── */
+  --bg-main:              var(--bg-page);
+  --bg-sidebar:           var(--m-dark);
+  --bg-secondary:         var(--bg-surface-2);
+  --accent-primary:       var(--m-teal);
+  --accent-primary-hover: var(--m-teal-hover);
+  --accent-success:       var(--m-green);
+  --accent-success-bg:    var(--m-green-bg);
+  --accent-warning:       #ba6f05;
+  --accent-warning-bg:    rgba(186, 111, 5, 0.08);
+  --accent-danger:        #ba0517; /* Salesforce Red */
+  --accent-danger-bg:     rgba(186, 5, 23, 0.07);
+
+  /* ── Shadows (Flat SLDS specific) ── */
+  --shadow-sm:  0 2px 2px 0 rgba(0, 0, 0, 0.04);
+  --shadow-md:  0 2px 4px 0 rgba(0, 0, 0, 0.08);
+  --shadow-lg:  0 4px 12px 0 rgba(0, 0, 0, 0.12);
+
+  /* ── Radii (Square Enterprise blocks) ── */
+  --radius-sm:   4px;
+  --radius-md:   4px;
+  --radius-lg:   4px;
+  --radius-pill: 50px;
+
+  color-scheme: light;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+}
+
+/* ── Global Reset ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary);
+  margin-top: 0;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+a { color: var(--m-teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+input, select, textarea, button {
+  font-family: inherit;
+}
+
+/* ── Scrollbar (subtle, light) ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-tertiary); }

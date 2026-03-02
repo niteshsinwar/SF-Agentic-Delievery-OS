@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Dark teal circular background -->
+  <circle cx="32" cy="32" r="32" fill="#0c2226"/>
+  <!-- Left teardrop (Myridius M motif) -->
+  <path d="M32 14 C22 14 16 22 16 30 C16 40 24 46 30 50 L32 52 L34 50 C40 46 48 40 48 30 C48 22 42 14 32 14 Z"
+        fill="none" stroke="#52e081" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Inner overlap arc -->
+  <path d="M26 24 C28 18 36 18 38 24 L38 44 C36 48 28 48 26 44 Z"
+        fill="none" stroke="#52e081" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>
