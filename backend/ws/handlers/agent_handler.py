@@ -18,6 +18,27 @@ from services.database.database_service import get_database_service, DatabaseSer
 
 router = APIRouter()
 
+# Maximum chars for tool outputs saved to history (prevents context bloat)
+MAX_TOOL_OUTPUT_CHARS = 2000
+
+
+def truncate_tool_output(content: str) -> str:
+    """Truncate tool outputs in assistant messages to prevent context bloat."""
+    # Check if this is a tool output (contains Tool [...]:)
+    if "**Tool [" not in content:
+        return content
+
+    # Truncate content between ``` blocks (tool output)
+    import re
+    def truncate_block(match):
+        block_content = match.group(1)
+        if len(block_content) > MAX_TOOL_OUTPUT_CHARS:
+            truncated = block_content[:MAX_TOOL_OUTPUT_CHARS]
+            return f"```\n{truncated}\n... [truncated {len(block_content) - MAX_TOOL_OUTPUT_CHARS} chars]\n```"
+        return match.group(0)
+
+    return re.sub(r'```\n?([\s\S]*?)```', truncate_block, content)
+
 
 def create_services():
     """Create required services."""
@@ -76,7 +97,9 @@ async def process_message_task(
             # Sentinel: close current bubble and start a fresh one
             if stripped_chunk == "[SYSTEM:NEW_BUBBLE]":
                 if current_bubble_text.strip():
-                    new_msg = ChatMessage(role="assistant", content=current_bubble_text.strip())
+                    # Truncate tool outputs before saving to prevent context bloat
+                    truncated_content = truncate_tool_output(current_bubble_text.strip())
+                    new_msg = ChatMessage(role="assistant", content=truncated_content)
                     bubble_messages.append(new_msg)
                     current_bubble_text = ""
 
@@ -99,10 +122,11 @@ async def process_message_task(
                 stage_enum.value
             )
 
-        # Close the final bubble
+        # Close the final bubble (with truncation)
         if current_bubble_text.strip():
+            truncated_content = truncate_tool_output(current_bubble_text.strip())
             bubble_messages.append(
-                ChatMessage(role="assistant", content=current_bubble_text.strip())
+                ChatMessage(role="assistant", content=truncated_content)
             )
 
         if not bubble_messages:
@@ -118,6 +142,23 @@ async def process_message_task(
         # Final save to ensure last bubble is persisted
         full_history = history + [ChatMessage(role="user", content=user_message)] + bubble_messages
         await agent_service.save_conversation(project_id, stage_enum, full_history)
+
+        # Trigger summarization check after successful save
+        # This is critical for context management - prevents context bloat
+        from services.agent.summarizer import conversation_summarizer
+        metadata = await db_service.get_conversation_metadata(project_id, stage_enum.value)
+        summary_state = await conversation_summarizer.process_conversation(
+            full_conversation=full_history,
+            previous_summary=metadata.get("summary"),
+            last_summarized_count=metadata.get("last_summarized_count", 0)
+        )
+        if summary_state["should_summarize"]:
+            await db_service.update_conversation_metadata(
+                project_id=project_id,
+                stage=stage_enum.value,
+                summary=summary_state["summary"],
+                last_summarized_count=summary_state["total_summarized"]
+            )
 
     except Exception as e:
         import traceback

@@ -15,6 +15,7 @@ All 4 stage agents inherit from this base and only override:
 
 import re
 import logging
+import asyncio
 from abc import ABC, abstractmethod
 from typing import AsyncGenerator, Dict, Any, List, Optional
 
@@ -25,6 +26,20 @@ from .context_manager import ContextManager, TokenBudget
 from .goal_tracker import GoalTracker
 
 logger = logging.getLogger(__name__)
+
+# Transient errors that should be retried
+TRANSIENT_ERRORS = [
+    "overloaded_error",
+    "rate_limit",
+    "timeout",
+    "connection",
+    "529",  # Anthropic overloaded status code
+    "503",  # Service unavailable
+    "504",  # Gateway timeout
+]
+
+MAX_RETRIES = 3
+INITIAL_BACKOFF = 2  # seconds
 
 
 class BaseStageAgent(ABC):
@@ -165,8 +180,13 @@ class BaseStageAgent(ABC):
 
         # Check if compaction needed
         if self.context_manager.should_compact(self.conversation_history, self.session_summary):
-            await self.context_manager.compact()
-            logger.info(f"Context compacted for {self.project_id}/{self.stage}")
+            compacted_history, new_summary = await self.context_manager.compact(
+                self.conversation_history,
+                self.session_summary
+            )
+            self.conversation_history = compacted_history
+            self.session_summary = new_summary
+            logger.info(f"Context compacted: {len(compacted_history)} messages + summary")
 
         try:
             if self._agent:
@@ -230,78 +250,111 @@ class BaseStageAgent(ABC):
 
         self.conversation_history.append(HumanMessage(content=user_message))
 
-        # Check compaction
+        # Check compaction - summarize old messages, keep recent ones verbatim
         if self.context_manager.should_compact(self.conversation_history, self.session_summary):
-            await self.context_manager.compact()
+            compacted_history, new_summary = await self.context_manager.compact(
+                self.conversation_history,
+                self.session_summary
+            )
+            self.conversation_history = compacted_history
+            self.session_summary = new_summary
+            logger.info(f"Context compacted: {len(compacted_history)} recent messages + summary")
 
-        try:
-            if self._agent:
-                in_ai_bubble = False
+        # Retry loop for transient API errors
+        for attempt in range(MAX_RETRIES):
+            try:
+                if self._agent:
+                    in_ai_bubble = False
 
-                async for event in self._agent.astream_events(
-                    {"messages": self._build_context_messages()},
-                    version="v2",
-                    config={"recursion_limit": 100}
-                ):
-                    kind = event["event"]
+                    async for event in self._agent.astream_events(
+                        {"messages": self._build_context_messages()},
+                        version="v2",
+                        config={"recursion_limit": 100}
+                    ):
+                        kind = event["event"]
 
-                    if kind == "on_chat_model_stream":
-                        chunk = event["data"].get("chunk")
-                        if chunk is None:
-                            continue
-                        text = self._extract_chunk_text(chunk)
-                        if text:
-                            if not in_ai_bubble:
-                                yield "[SYSTEM:NEW_BUBBLE]"
-                                in_ai_bubble = True
-                            yield text
+                        if kind == "on_chat_model_stream":
+                            chunk = event["data"].get("chunk")
+                            if chunk is None:
+                                continue
+                            text = self._extract_chunk_text(chunk)
+                            if text:
+                                if not in_ai_bubble:
+                                    yield "[SYSTEM:NEW_BUBBLE]"
+                                    in_ai_bubble = True
+                                yield text
 
-                    elif kind == "on_tool_start":
-                        in_ai_bubble = False
-                        tool_name = event.get("name", "unknown_tool")
-                        yield "[SYSTEM:NEW_BUBBLE]"
-                        yield f"**Tool [{tool_name}]:**\n```\n"
+                        elif kind == "on_tool_start":
+                            in_ai_bubble = False
+                            tool_name = event.get("name", "unknown_tool")
+                            yield "[SYSTEM:NEW_BUBBLE]"
+                            yield f"**Tool [{tool_name}]:**\n```\n"
 
-                    elif kind == "on_tool_end":
-                        in_ai_bubble = False
-                        tool_name = event.get("name", "unknown_tool")
-                        output = event["data"].get("output")
-                        output_str = self._extract_event_output(output)
+                        elif kind == "on_tool_end":
+                            in_ai_bubble = False
+                            tool_name = event.get("name", "unknown_tool")
+                            output = event["data"].get("output")
+                            output_str = self._extract_event_output(output)
 
-                        # Compress large tool outputs
-                        compressed = self.context_manager.compress_tool_result(output_str, tool_name)
-                        yield f"{compressed}\n```"
+                            # Compress large tool outputs
+                            compressed = self.context_manager.compress_tool_result(output_str, tool_name)
+                            yield f"{compressed}\n```"
 
-                        # Auto-complete goals based on tool results
-                        if self.goal_tracker.auto_complete_from_tool_result(tool_name, output_str):
-                            current = self.goal_tracker.get_current_goal()
-                            if current:
-                                yield f"\n✅ Goal completed: {current.description}"
-                            self.goal_tracker.start_next_goal()
+                            # Auto-complete goals based on tool results
+                            if self.goal_tracker.auto_complete_from_tool_result(tool_name, output_str):
+                                current = self.goal_tracker.get_current_goal()
+                                if current:
+                                    yield f"\n✅ Goal completed: {current.description}"
+                                self.goal_tracker.start_next_goal()
 
-                        # Detect file generation
-                        if "Successfully wrote" in output_str or "ok" in output_str.lower():
-                            match = re.search(r"Successfully wrote (\S+)", output_str)
-                            if match:
-                                yield f"\n[SYSTEM:FILE_GENERATED:{match.group(1)}]"
+                            # Detect file generation
+                            if "Successfully wrote" in output_str or "ok" in output_str.lower():
+                                match = re.search(r"Successfully wrote (\S+)", output_str)
+                                if match:
+                                    yield f"\n[SYSTEM:FILE_GENERATED:{match.group(1)}]"
 
-                    elif kind == "on_chain_end" and event.get("name") == "LangGraph":
-                        output = event["data"].get("output", {})
-                        if isinstance(output, dict) and "messages" in output:
-                            self.conversation_history = self._extract_conversation_history(output["messages"])
+                        elif kind == "on_chain_end" and event.get("name") == "LangGraph":
+                            output = event["data"].get("output", {})
+                            if isinstance(output, dict) and "messages" in output:
+                                self.conversation_history = self._extract_conversation_history(output["messages"])
 
-            else:
-                # No agent - direct LLM streaming
-                full_response = ""
-                async for chunk in self.llm.astream(self._build_context_messages()):
-                    if hasattr(chunk, "content") and chunk.content:
-                        full_response += chunk.content
-                        yield chunk.content
-                self.conversation_history.append(AIMessage(content=full_response))
+                else:
+                    # No agent - direct LLM streaming
+                    full_response = ""
+                    async for chunk in self.llm.astream(self._build_context_messages()):
+                        if hasattr(chunk, "content") and chunk.content:
+                            full_response += chunk.content
+                            yield chunk.content
+                    self.conversation_history.append(AIMessage(content=full_response))
 
-        except Exception as e:
-            logger.error(f"Stream error: {e}")
-            yield f"\n\n❌ **Error:** {str(e)}"
+                # Success - exit retry loop
+                return
+
+            except Exception as e:
+                error_str = str(e)
+                last_error = e
+
+                # Check if this is a transient error that should be retried
+                is_transient = any(err in error_str.lower() for err in TRANSIENT_ERRORS)
+
+                if is_transient and attempt < MAX_RETRIES - 1:
+                    backoff = INITIAL_BACKOFF * (2 ** attempt)
+                    logger.warning(f"Transient API error (attempt {attempt + 1}/{MAX_RETRIES}): {error_str}. Retrying in {backoff}s...")
+                    yield f"\n⏳ API temporarily unavailable. Retrying in {backoff} seconds..."
+                    await asyncio.sleep(backoff)
+                    continue
+                else:
+                    # Non-transient error or max retries reached
+                    logger.error(f"Stream error after {attempt + 1} attempts: {e}")
+
+                    # Format user-friendly error message
+                    if "overloaded" in error_str.lower():
+                        yield "\n\n⚠️ **API Overloaded**: The AI service is temporarily at capacity. Please wait a moment and try again."
+                    elif "rate_limit" in error_str.lower():
+                        yield "\n\n⚠️ **Rate Limited**: Too many requests. Please wait a moment before continuing."
+                    else:
+                        yield f"\n\n❌ **Error:** {error_str}"
+                    return
 
     def _extract_conversation_history(self, messages: List[BaseMessage]) -> List[BaseMessage]:
         """Extract human and AI messages from full message list."""

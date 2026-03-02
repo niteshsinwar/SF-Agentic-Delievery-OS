@@ -26,12 +26,19 @@ from langchain_core.messages import HumanMessage, AIMessage, SystemMessage, Base
 
 @dataclass
 class TokenBudget:
-    """Token budget configuration."""
-    max_tokens: int = 180_000  # Leave headroom from 200k
-    compact_threshold: float = 0.85  # Trigger compaction at 85%
-    reserved_for_response: int = 8_000  # Reserve for model response
-    min_recent_turns: int = 4  # Always keep last N turns verbatim
-    max_tool_result_tokens: int = 3_000  # Compress results larger than this
+    """Token budget configuration.
+
+    IMPORTANT: These values are tuned for practical use, not theoretical limits.
+    While Claude supports 200K tokens, we compact much earlier to:
+    - Prevent API overload errors
+    - Keep responses fast and focused
+    - Maintain conversation quality
+    """
+    max_tokens: int = 30_000  # Practical limit for good performance
+    compact_threshold: float = 0.7  # Trigger compaction at 70% (~21K tokens)
+    reserved_for_response: int = 4_000  # Reserve for model response
+    min_recent_turns: int = 6  # Keep last 6 turns verbatim
+    max_tool_result_tokens: int = 2_000  # Compress results larger than this
 
 
 @dataclass
@@ -253,6 +260,103 @@ class ContextManager:
     def get_stats(self) -> ContextStats:
         """Get current context statistics."""
         return self._stats
+
+    async def compact(self, messages: List[BaseMessage] = None, summary: str = None) -> Tuple[List[BaseMessage], str]:
+        """
+        Compact conversation context when approaching token limit.
+
+        Strategy:
+        1. Keep last N turns verbatim (min_recent_turns)
+        2. Summarize older messages
+        3. Compress any large tool outputs in remaining history
+        4. Preserve key goals and decisions
+
+        Returns:
+            Tuple of (compacted messages, updated summary)
+        """
+        if not messages:
+            return [], summary or ""
+
+        # If under limit, no compaction needed
+        if not self.should_compact(messages, summary):
+            return messages, summary or ""
+
+        # Calculate split point - keep recent turns verbatim
+        min_keep = self.budget.min_recent_turns * 2  # *2 for user+assistant pairs
+        if len(messages) <= min_keep:
+            # Can't compact further, just compress tool outputs
+            return self._compress_messages(messages), summary or ""
+
+        # Split into older (to summarize) and recent (to keep)
+        older_messages = messages[:-min_keep]
+        recent_messages = messages[-min_keep:]
+
+        # Generate summary of older messages
+        new_summary = await self._generate_compaction_summary(older_messages, summary)
+
+        # Compress tool outputs in recent messages
+        compacted_recent = self._compress_messages(recent_messages)
+
+        return compacted_recent, new_summary
+
+    async def _generate_compaction_summary(
+        self,
+        messages: List[BaseMessage],
+        previous_summary: Optional[str]
+    ) -> str:
+        """Generate a summary of messages for compaction."""
+        if not self.llm:
+            # Fallback: simple concatenation
+            content_parts = []
+            for msg in messages[:5]:  # Just first 5
+                content = getattr(msg, 'content', str(msg))
+                if isinstance(content, str):
+                    content_parts.append(content[:200])
+            return f"Previous context: {'; '.join(content_parts)}..."
+
+        try:
+            # Prepare messages for summarization
+            context_text = ""
+            if previous_summary:
+                context_text = f"Previous summary: {previous_summary}\n\n"
+
+            context_text += "Messages to summarize:\n"
+            for i, msg in enumerate(messages):
+                role = "User" if isinstance(msg, HumanMessage) else "Assistant"
+                content = getattr(msg, 'content', str(msg))
+                if isinstance(content, str):
+                    context_text += f"{role}: {content[:500]}...\n"
+
+            # Ask LLM to summarize
+            from langchain_core.messages import SystemMessage as SysMsg, HumanMessage as HumMsg
+            prompt_messages = [
+                SysMsg(content="You are a conversation summarizer. Create a very concise summary (2-3 sentences) that captures the key points and decisions. Focus on what was accomplished and any important context."),
+                HumMsg(content=f"{context_text}\n\nProvide a concise summary:")
+            ]
+
+            result = await self.llm.ainvoke(prompt_messages)
+            return result.content if hasattr(result, 'content') else str(result)
+        except Exception as e:
+            # Fallback on error
+            return previous_summary or "Context compacted due to length."
+
+    def _compress_messages(self, messages: List[BaseMessage]) -> List[BaseMessage]:
+        """Compress tool outputs in messages."""
+        compressed = []
+        for msg in messages:
+            content = getattr(msg, 'content', '')
+            if isinstance(content, str) and len(content) > self.budget.max_tool_result_tokens * 4:
+                # This is a large message, compress it
+                compressed_content = self._truncate_with_markers(content, self.budget.max_tool_result_tokens)
+                if isinstance(msg, HumanMessage):
+                    compressed.append(HumanMessage(content=compressed_content))
+                elif isinstance(msg, AIMessage):
+                    compressed.append(AIMessage(content=compressed_content))
+                else:
+                    compressed.append(msg)
+            else:
+                compressed.append(msg)
+        return compressed
 
     def clear(self) -> None:
         """Clear all tracked context."""
